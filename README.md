@@ -67,11 +67,7 @@ This project demonstrates what happens when you get customer memory right. It's 
 
 #### Customer Intelligence Platform with AI recommendations
 
-![Customer Intelligence Platform](output/sample_customer_platform.png)
-
-#### Interactive demonstration: AI recommendations and chat functionality
-
-![AI Recommendations Demo](output/sample_customer_platform.gif)
+![Customer Intelligence Platform](output/sample_customer_platform.gif)
 
 ---
 

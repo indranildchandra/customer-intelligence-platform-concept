@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Intelligence Platform</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Professional Palette */
+            --primary: #ffffff;
+            --secondary: #f8f9fa;
+            --tertiary: #e9ecef;
+            --text-primary: #212529;
+            --text-secondary: #495057;
+            --text-tertiary: #6c757d;
+            --text-muted: #adb5bd;
+            
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-card: #ffffff;
+            
+            --accent-danger: #dc3545;
+            --accent-warning: #e67e22;
+            --accent-success: #28a745;
+            --accent-info: #17a2b8;
+            
+            --border-light: #e9ecef;
+            --border-medium: #dee2e6;
+            --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            --shadow-md: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* MAIN CONTAINER - ULTRA COMPACT */
+        .platform-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 16px;
+            display: grid;
+            grid-template-columns: 380px 1fr 380px;
+            gap: 16px;
+            min-height: auto;
+        }
+
+        /* HEADER */
+        .platform-header {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border-light);
+            margin-bottom: 0;
+        }
+
+        .header-title {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-medium);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        /* LEFT COLUMN - CUSTOMER PROFILE */
+        .customer-profile {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 20px 20px 5px 20px;
+            box-shadow: var(--shadow-sm);
+            height: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .customer-avatar {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: 2px solid var(--border-medium);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .customer-avatar::before {
+            content: '🏢';
+            font-size: 32px;
+        }
+
+        .customer-info h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .customer-meta {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .customer-tier {
+            background: var(--text-primary);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .customer-id {
+            color: var(--text-tertiary);
+            font-size: 13px;
+            font-family: 'Monaco', monospace;
+        }
+
+        /* RISK ALERT */
+        .risk-alert {
+            background: linear-gradient(135deg, var(--accent-danger), #e3342f);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .risk-content h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .risk-description {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .risk-value {
+            font-size: 32px;
+            font-weight: 900;
+        }
+
+        /* METRICS GRID */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .metric-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* PROFILE DETAILS */
+        .profile-section {
+            margin-bottom: 0px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .profile-details {
+            display: grid;
+            gap: 6px;
+        }
+
+        .profile-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .profile-item:last-child {
+            border-bottom: none;
+        }
+
+        .profile-label {
+            font-size: 14px;
+            color: var(--text-tertiary);
+        }
+
+        .profile-value {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* CENTER COLUMN - CONVERSATION */
+        .conversation-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            height: 870px;
+        }
+
+        .conversation-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-light);
+            background: var(--bg-secondary);
+            border-radius: 12px 12px 0 0;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .conversation-header-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .conversation-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .conversation-subtitle {
+            font-size: 13px;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .ticket-info {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-medium);
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            align-self: flex-start;
+        }
+
+        .conversation-messages {
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            max-width: 85%;
+        }
+
+        .message.customer {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message.agent {
+            align-self: flex-start;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 600;
+            flex-shrink: 0;
+            border: 2px solid var(--border-light);
+        }
+
+        .message.customer .message-avatar {
+            background: linear-gradient(135deg, #4a90e2, #357abd);
+            color: white;
+            position: relative;
+        }
+
+        .message.customer .message-avatar::before {
+            content: '👨‍💼';
+            font-size: 20px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .message.agent .message-avatar {
+            background: linear-gradient(135deg, #e94b7c, #d63384);
+            color: white;
+            position: relative;
+        }
+
+        .message.agent .message-avatar::before {
+            content: '👩‍💻';
+            font-size: 20px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .message-content {
+            flex: 1;
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .sender-name {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .message-time {
+            color: var(--text-muted);
+            font-family: 'Monaco', monospace;
+        }
+
+        .message-bubble {
+            padding: 16px 20px;
+            border-radius: 12px;
+            font-size: 15px;
+            line-height: 1.6;
+            border: 1px solid var(--border-light);
+        }
+
+        .message.customer .message-bubble {
+            background: var(--bg-secondary);
+            border-radius: 12px 12px 4px 12px;
+        }
+
+        .message.agent .message-bubble {
+            background: var(--bg-card);
+            border-radius: 12px 12px 12px 4px;
+        }
+
+        .file-attachment {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            padding: 8px 12px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-medium);
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .file-icon {
+            width: 16px;
+            height: 16px;
+            background: var(--accent-info);
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 10px;
+        }
+
+        .emotion-indicator {
+            margin-top: 8px;
+            padding: 4px 8px;
+            background: var(--accent-danger);
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 4px;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        /* MESSAGE INPUT */
+        .message-input-area {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border-light);
+            background: var(--bg-secondary);
+            flex-shrink: 0;
+        }
+
+        .input-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-medium);
+            border-radius: 8px;
+        }
+
+        .message-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            background: transparent;
+        }
+
+        .input-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .file-upload-btn, .send-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .file-upload-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-medium);
+            color: var(--text-tertiary);
+        }
+
+        .send-btn {
+            background: var(--text-primary);
+            color: white;
+            border: none;
+        }
+
+        /* RIGHT COLUMN - INSIGHTS */
+        .insights-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            height: auto;
+            position: relative;
+        }
+
+        .insight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        .insight-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .insight-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .insight-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .ai-trigger {
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            padding: 6px;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.1);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .ai-trigger:hover {
+            background: rgba(102, 126, 234, 0.2);
+            border-color: rgba(102, 126, 234, 0.5);
+            transform: scale(1.1);
+        }
+
+        /* PREDICTIONS */
+        .prediction-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .prediction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+        }
+
+        .prediction-label {
+            font-size: 14px;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .prediction-value {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .prediction-value.warning { color: var(--accent-warning); }
+        .prediction-value.danger { color: var(--accent-danger); }
+        .prediction-value.success { color: var(--accent-success); }
+
+        /* ACTION BUTTONS */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .action-btn {
+            padding: 14px 18px;
+            border: 1px solid var(--border-medium);
+            border-radius: 8px;
+            background: var(--bg-card);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            right: 0px;
+            white-space: nowrap;
+        }
+
+        .action-btn:hover {
+            background: var(--bg-secondary);
+            transform: translateY(-1px);
+        }
+
+        .action-btn.primary {
+            background: var(--text-primary);
+            color: var(--primary);
+        }
+
+        .action-btn.danger {
+            background: var(--accent-danger);
+            color: white;
+            border-color: var(--accent-danger);
+        }
+
+        /* HORIZONTAL TIMELINE - FULL DISPLAY */
+        .timeline-section {
+            grid-column: 1 / -1;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+            margin-top: 0;
+            height: auto;
+        }
+
+        .timeline-header {
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .timeline-header h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .timeline-subtitle {
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+
+        .horizontal-timeline {
+            position: relative;
+            padding: 12px 0;
+        }
+
+        /* Timeline line */
+        .timeline-line {
+            position: absolute;
+            top: 50%;
+            left: -20px;
+            right: 0;
+            height: 2px;
+            background: var(--border-medium);
+            transform: translateY(-50%);
+        }
+
+        .timeline-items {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-item {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Timeline dots */
+        .timeline-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 3px solid var(--text-primary);
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .timeline-dot.recent {
+            border-color: var(--accent-danger);
+            background: var(--accent-danger);
+        }
+
+        .timeline-dot.resolved {
+            border-color: var(--accent-success);
+            background: var(--accent-success);
+        }
+
+        .timeline-event-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            padding: 12px;
+            max-width: 280px;
+        }
+
+        .timeline-date {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .timeline-event {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+
+        .timeline-status {
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-top: 8px;
+        }
+
+        .timeline-status.critical {
+            background: var(--accent-danger);
+            color: white;
+        }
+
+        .timeline-status.resolved {
+            background: var(--accent-success);
+            color: white;
+        }
+
+        /* ANIMATIONS */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1400px) {
+            .platform-container {
+                grid-template-columns: 350px 1fr 350px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .platform-container {
+                grid-template-columns: 1fr;
+                gap: 16px;
+                padding: 16px;
+            }
+            
+            .timeline-items {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .conversation-container {
+                height: 600px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .timeline-items {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+
+        /* AI ASSISTANT POPUP */
+        .ai-assistant {
+            position: absolute;
+            top: 55px;
+            left: -20px;
+            right: 0px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            z-index: 1000;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        /* Arrow pointing to the bulb */
+        .ai-assistant::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            right: 20px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 8px solid #667eea;
+        }
+
+        .ai-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .ai-character {
+            font-size: 28px;
+            margin-right: 10px;
+        }
+
+        .ai-title {
+            font-size: 19px;
+            font-weight: 700;
+            flex-grow: 1;
+        }
+
+        .ai-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 6px;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .ai-close:hover {
+            opacity: 1;
+        }
+
+        .ai-content {
+            padding: 24px;
+        }
+
+        .ai-alert {
+            background: rgba(255, 193, 7, 0.2);
+            border-left: 4px solid #ffc107;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .ai-recommendations {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--text-tertiary);
+            border-radius: 4px;
+            border: 1px solid var(--bg-card);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+
+        /* Force scrollbars to be visible */
+        .customer-profile, .insights-panel, .timeline-section, .conversation-messages {
+            scrollbar-width: thin;
+            scrollbar-color: var(--text-tertiary) var(--bg-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="platform-container">
+        <!-- HEADER -->
+        <div class="platform-header">
+            <h1 class="header-title">Customer Intelligence Platform</h1>
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span>Live Session Active</span>
+            </div>
+        </div>
+
+        <!-- LEFT COLUMN - CUSTOMER PROFILE -->
+        <div class="customer-profile">
+            <div class="profile-header">
+                <div class="customer-avatar"></div>
+                <div class="customer-info">
+                    <h2>Vasa Consultants & Co.</h2>
+                    <div class="customer-meta">
+                        <div class="customer-tier">Enterprise</div>
+                        <div class="customer-id">CX-2024-5891</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RISK ALERT -->
+            <div class="risk-alert">
+                <div class="risk-content">
+                    <h3>High Churn Risk</h3>
+                    <div class="risk-description">Immediate attention required</div>
+                </div>
+                <div class="risk-value">78%</div>
+            </div>
+
+            <!-- METRICS -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">₹47.5L</div>
+                    <div class="metric-label">Lifetime Value</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">4.2/5</div>
+                    <div class="metric-label">Satisfaction</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">23</div>
+                    <div class="metric-label">Total Tickets</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">92%</div>
+                    <div class="metric-label">Product Usage</div>
+                </div>
+            </div>
+
+            <!-- PROFILE DETAILS -->
+            <div class="profile-section">
+                <div class="section-title">Account Information</div>
+                <div class="profile-details">
+                    <div class="profile-item">
+                        <span class="profile-label">Industry</span>
+                        <span class="profile-value">FinTech Consulting</span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Location</span>
+                        <span class="profile-value">Mumbai, Maharashtra</span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Contract Type</span>
+                        <span class="profile-value">Annual Subscription</span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Billing Frequency</span>
+                        <span class="profile-value">Monthly</span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Support Tier</span>
+                        <span class="profile-value">Premium Support</span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Renewal Date</span>
+                        <span class="profile-value">March 19, 2025</span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Account Manager</span>
+                        <span class="profile-value">Amit Kiyada</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CENTER COLUMN - COERSATION -->
+        <div class="conversation-container">
+            <div class="conversation-header">
+                <div class="conversation-header-left">
+                    <div class="conversation-title">Active Support Session</div>
+                    <div class="conversation-subtitle">Live Customer Interaction</div>
+                </div>
+                <div class="ticket-info">
+                    <div class="status-dot"></div>
+                    <span>Ticket #4782</span>
+                </div>
+            </div>
+
+            <div class="conversation-messages">
+                <div class="message customer">
+                    <div class="message-avatar"></div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="sender-name">Nikhil Vasa</span>
+                            <span class="message-time">14:32</span>
+                        </div>
+                        <div class="message-bubble">
+                            This is the third time I'm reporting the same billing issue. Your system keeps charging me twice for the same service. I'm getting seriously frustrated and considering switching providers.
+                        </div>
+                        <div class="file-attachment">
+                            <div class="file-icon">📄</div>
+                            <span>billing_statement_nov.pdf</span>
+                            <span style="margin-left: auto; font-size: 11px; color: var(--text-muted);">2.3 MB</span>
+                        </div>
+                        <div class="emotion-indicator">Frustrated</div>
+                    </div>
+                </div>
+
+                <div class="message agent">
+                    <div class="message-avatar"></div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="sender-name">Shreya Dutta</span>
+                            <span class="message-time">14:33</span>
+                        </div>
+                        <div class="message-bubble">
+                            I sincerely apologize for the repeated billing issue, Nikhil. I can see this has happened before and I understand your frustration. Let me personally ensure this gets resolved today and implement measures to prevent it from happening again.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message customer">
+                    <div class="message-avatar"></div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="sender-name">Nikhil Vasa</span>
+                            <span class="message-time">14:34</span>
+                        </div>
+                        <div class="message-bubble">
+                            I appreciate that, but I need more than promises. I need this fixed now and assurance that it won't happen again. This is affecting our monthly reconciliation process.
+                        </div>
+                        <div class="emotion-indicator">Still Frustrated</div>
+                    </div>
+                </div>
+
+                <div class="message agent">
+                    <div class="message-avatar"></div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="sender-name">Shreya Dutta</span>
+                            <span class="message-time">14:35</span>
+                        </div>
+                        <div class="message-bubble">
+                            Absolutely, Nikhil. I'm escalating this to our billing team lead right now. I'll also apply a credit to your account for the inconvenience while we implement a permanent fix. You should see the correction within 2 hours.
+                        </div>
+                        <div class="file-attachment">
+                            <div class="file-icon">🔧</div>
+                            <span>escalation_ticket_4782.json</span>
+                            <span style="margin-left: auto; font-size: 11px; color: var(--text-muted);">0.8 KB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message customer">
+                    <div class="message-avatar"></div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="sender-name">Nikhil Vasa</span>
+                            <span class="message-time">14:37</span>
+                        </div>
+                        <div class="message-bubble">
+                            Thank you for taking this seriously. I'll wait for the 2-hour timeline you mentioned. Please keep me updated on the progress.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message agent">
+                    <div class="message-avatar"></div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="sender-name">Shreya Dutta</span>
+                            <span class="message-time">14:38</span>
+                        </div>
+                        <div class="message-bubble">
+                            Absolutely, Nikhil. I've just created the escalation ticket and assigned it to our billing team lead, Rajesh Kumar. You'll receive email updates every 30 minutes, and I'll personally follow up in 2 hours with a resolution.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message customer">
+                    <div class="message-avatar"></div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="sender-name">Nikhil Vasa</span>
+                            <span class="message-time">14:39</span>
+                        </div>
+                        <div class="message-bubble">
+                            Perfect. I appreciate the proactive communication. This level of service is exactly what we need to continue our partnership.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message agent">
+                    <div class="message-avatar"></div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="sender-name">Shreya Dutta</span>
+                            <span class="message-time">14:40</span>
+                        </div>
+                        <div class="message-bubble">
+                            Thank you for your patience, Nikhil. I want to ensure we prevent this from happening again. I'm also scheduling a review of our billing system processes with the technical team to identify the root cause.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message customer">
+                    <div class="message-avatar"></div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="sender-name">Nikhil Vasa</span>
+                            <span class="message-time">14:41</span>
+                        </div>
+                        <div class="message-bubble">
+                            That sounds comprehensive. Can you also ensure that the billing team has our updated contact information for any future clarifications?
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message agent">
+                    <div class="message-avatar"></div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="sender-name">Shreya Dutta</span>
+                            <span class="message-time">14:42</span>
+                        </div>
+                        <div class="message-bubble">
+                            Absolutely. I've already updated your profile with the current contact details and marked your account for priority support. Is there anything else I can assist you with today?
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message customer">
+                    <div class="message-avatar"></div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="sender-name">Nikhil Vasa</span>
+                            <span class="message-time">14:43</span>
+                        </div>
+                        <div class="message-bubble">
+                            Yes, could you also send me a summary of all the actions taken today? We need this for our internal records and to share with our finance team.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message agent">
+                    <div class="message-avatar"></div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="sender-name">Shreya Dutta</span>
+                            <span class="message-time">14:44</span>
+                        </div>
+                        <div class="message-bubble">
+                            Of course! I'll prepare a detailed summary including: 1) Issue escalation to billing team, 2) Account credit applied, 3) Contact information updates, 4) Priority support status activation, and 5) Scheduled follow-up timeline. You'll receive this via email within the next 15 minutes.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message customer">
+                    <div class="message-avatar"></div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="sender-name">Nikhil Vasa</span>
+                            <span class="message-time">14:45</span>
+                        </div>
+                        <div class="message-bubble">
+                            Perfect. Thank you for the excellent service today, Shreya. This is exactly the kind of support that makes our partnership valuable.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message agent">
+                    <div class="message-avatar"></div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="sender-name">Shreya Dutta</span>
+                            <span class="message-time">14:46</span>
+                        </div>
+                        <div class="message-bubble">
+                            Thank you so much, Nikhil! It's been my pleasure to assist you today. I'll be monitoring your account closely and will reach out personally if any issues arise. Have a great day!
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message customer">
+                    <div class="message-avatar"></div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="sender-name">Nikhil Vasa</span>
+                            <span class="message-time">14:47</span>
+                        </div>
+                        <div class="message-bubble">
+                            Likewise! This level of personalized support is why we chose your platform. Looking forward to continuing our partnership.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="message agent">
+                    <div class="message-avatar"></div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="sender-name">Shreya Dutta</span>
+                            <span class="message-time">14:48</span>
+                        </div>
+                        <div class="message-bubble">
+                            Wonderful! I've marked this session as resolved. Your summary email and follow-up schedule are now active. Take care!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="message-input-area">
+                <div class="input-container">
+                    <input type="text" class="message-input" placeholder="Type your message...">
+                    <div class="input-actions">
+                        <div class="file-upload-btn">📎</div>
+                        <button class="send-btn">➤</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN - INSIGHTS -->
+        <div class="insights-panel">
+            <!-- CUSTOMER INSIGHTS -->
+            <div class="insight-card">
+                <div class="insight-header">
+                    <div class="insight-title">Customer Insights</div>
+                </div>
+                <div class="prediction-list">
+                    <div class="prediction-item">
+                        <span class="prediction-label">⏱️ Average Response Time</span>
+                        <span class="prediction-value success">< 2 mins</span>
+                    </div>
+                    <div class="prediction-item">
+                        <span class="prediction-label">⚠️ Support Escalations</span>
+                        <span class="prediction-value danger">+38% ↗</span>
+                    </div>
+                    <div class="prediction-item">
+                        <span class="prediction-label">📈 Engagement Score</span>
+                        <span class="prediction-value warning">6.2/10 ↘</span>
+                    </div>
+                    <div class="prediction-item">
+                        <span class="prediction-label">📊 Revenue Growth</span>
+                        <span class="prediction-value success">+10.4%</span>
+                    </div>
+                    <div class="prediction-item">
+                        <span class="prediction-label">💳 Payment History</span>
+                        <span class="prediction-value success">98.2%</span>
+                    </div>
+                    <div class="prediction-item">
+                        <span class="prediction-label">📊 Volume Growth</span>
+                        <span class="prediction-value success">+20%</span>
+                    </div>
+                    <div class="prediction-item">
+                        <span class="prediction-label">💬 Primary Support Channel</span>
+                        <span class="prediction-value">Chat (76%)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RECOMMENDED ACTIONS -->
+            <div class="insight-card">
+                <div class="insight-header">
+                    <div class="insight-title">Recommended Actions</div>
+                    <div class="ai-trigger">💡</div>
+                </div>
+                <div class="action-buttons">
+                    <button class="action-btn danger">🚨 Escalate to Senior Team</button>
+                    <button class="action-btn primary">💳 Apply Account Credit</button>
+                    <button class="action-btn">📞 Schedule Manager Call</button>
+                    <button class="action-btn">📋 Raise Tech Support Ticket</button>
+                </div>
+
+                <!-- AI ASSISTANT POPUP -->
+                <div class="ai-assistant" style="display: block;">
+                    <div class="ai-header">
+                        <div class="ai-character">💡</div>
+                        <div class="ai-title">AI Recommendations</div>
+                        <button class="ai-close" onclick="this.parentElement.parentElement.style.display='none'">✕</button>
+                    </div>
+                    <div class="ai-content">
+                        <div class="ai-alert">⚠️ High churn risk detected</div>
+                        <div class="ai-recommendations">
+                            • Auto-alerts for duplicate bills<br>
+                            • Offer 1% discount as goodwill gesture<br>
+                            • Escalate to retention specialist
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HORIZONTAL TIMELINE - FULL WIDTH -->
+        <div class="timeline-section">
+            <div class="timeline-header">
+                <h3>Timeline</h3>
+                <div class="timeline-subtitle">Customer journey and key events in chronological order</div>
+            </div>
+            
+            <div class="horizontal-timeline">
+                <div class="timeline-line"></div>
+                <div class="timeline-items">
+                    <div class="timeline-item">
+                        <div class="timeline-dot resolved"></div>
+                        <div class="timeline-event-card">
+                            <div class="timeline-date">Oct 3, 2024</div>
+                            <div class="timeline-event">First billing issue - Customer patient during resolution</div>
+                            <div class="timeline-status resolved">Resolved</div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot resolved"></div>
+                        <div class="timeline-event-card">
+                            <div class="timeline-date">Nov 15, 2024</div>
+                            <div class="timeline-event">Second billing dispute - Cautious satisfaction, trust concerns</div>
+                            <div class="timeline-status resolved">Resolved</div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot recent"></div>
+                        <div class="timeline-event-card">
+                            <div class="timeline-date">Today, 14:30</div>
+                            <div class="timeline-event">Third billing issue - Strong frustration, business impact</div>
+                            <div class="timeline-status critical">Critical</div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot recent"></div>
+                        <div class="timeline-event-card">
+                            <div class="timeline-date">Today, 14:37</div>
+                            <div class="timeline-event">Escalation acknowledged - More cooperative tone</div>
+                            <div class="timeline-status critical">Active</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const aiTrigger = document.querySelector('.ai-trigger');
+            const aiAssistant = document.querySelector('.ai-assistant');
+            const aiClose = document.querySelector('.ai-close');
+            const messageInput = document.querySelector('.message-input');
+            const sendBtn = document.querySelector('.send-btn');
+            const messagesContainer = document.querySelector('.conversation-messages');
+            
+            // Make sure popup starts hidden
+            if (aiAssistant) {
+                // aiAssistant.style.display = "none"; // Popup shows by default
+            }
+            
+            // Add click handler to bulb icon
+            if (aiTrigger && aiAssistant) {
+                aiTrigger.addEventListener('click', function() {
+                    aiAssistant.style.display = 'block';
+                });
+            }
+            
+            // Close button functionality
+            if (aiClose && aiAssistant) {
+                aiClose.addEventListener('click', function() {
+                    // aiAssistant.style.display = "none"; // Popup shows by default
+                });
+            }
+            
+            // Function to get current time in HH:MM format
+            function getCurrentTime() {
+                const now = new Date();
+                const hours = now.getHours().toString().padStart(2, '0');
+                const minutes = now.getMinutes().toString().padStart(2, '0');
+                return `${hours}:${minutes}`;
+            }
+            
+            // Function to add new message
+            function addMessage(text) {
+                if (!text.trim() || !messagesContainer) return;
+                
+                const messageElement = document.createElement('div');
+                messageElement.className = 'message agent';
+                messageElement.innerHTML = `
+                    <div class="message-avatar"></div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="sender-name">Shreya Dutta</span>
+                            <span class="message-time">${getCurrentTime()}</span>
+                        </div>
+                        <div class="message-bubble">
+                            ${text}
+                        </div>
+                    </div>
+                `;
+                
+                messagesContainer.appendChild(messageElement);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                messageInput.value = '';
+            }
+            
+            // Send button click handler
+            if (sendBtn && messageInput) {
+                sendBtn.addEventListener('click', function() {
+                    addMessage(messageInput.value);
+                });
+            }
+            
+            // Enter key handler
+            if (messageInput) {
+                messageInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        addMessage(messageInput.value);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
